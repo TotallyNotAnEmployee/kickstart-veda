@@ -89,7 +89,10 @@ export default function ProductFilters({
                     disabled={isDisabled}
                   />
                   <span className="text-sm font-light flex-1">
-                    {term.name} ({term.count})
+                    <>{term.name}</>
+                    <span className="ml-2 bg-gray-100 p-1 rounded text-grey-900 text-xs">
+                      {term.count}
+                    </span>
                   </span>
                 </label>
               );

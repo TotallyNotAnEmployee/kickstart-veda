@@ -1,6 +1,6 @@
 import contentstack, { QueryOperation } from "@contentstack/delivery-sdk";
 import ContentstackLivePreview, { IStackSdk } from "@contentstack/live-preview-utils";
-import { Components, Page, ComponentName, ComponentKV, ProductLine, Header, MegaMenu, Category, Product, Taxonomy } from "./types";
+import { Page, ProductLine, Header, MegaMenu, Category, Product } from "./types";
 import { getContentstackEndpoints, getRegionForString } from "@timbenniks/contentstack-endpoints";
 import type { Metadata } from "next";
 import type { EmbeddedItem } from '@contentstack/utils/dist/types/Models/embedded-object'
