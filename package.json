@@ -14,12 +14,15 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "update-launch-config": "node updateLaunchConfig.mjs",
+    "prebuild": "npm run update-launch-config"
   },
   "dependencies": {
     "@contentstack/delivery-sdk": "^4.9.0",
     "@contentstack/live-preview-utils": "^4.0.1",
     "@timbenniks/contentstack-endpoints": "^1.0.16",
+    "dotenv": "^17.2.1",
     "isomorphic-dompurify": "^2.26.0",
     "lucide-react": "^0.542.0",
     "next": "15.5.2",
