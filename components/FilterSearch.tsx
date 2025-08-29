@@ -4,7 +4,6 @@ import { useState, useCallback, useEffect } from "react";
 import { Product, Taxonomy } from "@/lib/types";
 import {
   getAllProducts,
-  getAllProductsForCounting,
   getFilterOptions,
   calculateFacets,
   FacetData,
@@ -30,9 +29,6 @@ export default function ProductsPageClient({
 }: ProductsPageClientProps) {
   const [products, setProducts] = useState<Product[]>(initialProducts);
   const [loading, setLoading] = useState(false);
-  const [selectedFilters, setSelectedFilters] = useState<
-    Record<string, string[]>
-  >({});
   const [facetData, setFacetData] = useState<FacetData[]>([]);
 
   // Initialize facet data on mount
@@ -48,7 +44,6 @@ export default function ProductsPageClient({
 
   const handleFiltersChange = useCallback(
     async (filters: Record<string, string[]>) => {
-      setSelectedFilters(filters);
       setLoading(true);
 
       try {
