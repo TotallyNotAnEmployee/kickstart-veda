@@ -7,6 +7,8 @@ interface FilterOption {
   terms: {
     uid: string;
     name: string;
+    count: number;
+    disabled: boolean;
   }[];
 }
 
@@ -62,10 +64,16 @@ export default function ProductFilters({
             {category.terms.map((term) => {
               const isChecked =
                 selectedFilters[category.name]?.includes(term.uid) ?? false;
+              const isDisabled = loading || term.disabled;
+
               return (
                 <label
                   key={term.uid}
-                  className="flex items-center space-x-2 cursor-pointer"
+                  className={`flex items-center space-x-2 ${
+                    isDisabled
+                      ? "cursor-not-allowed opacity-50"
+                      : "cursor-pointer"
+                  }`}
                 >
                   <input
                     type="checkbox"
@@ -78,9 +86,11 @@ export default function ProductFilters({
                       )
                     }
                     className="h-4 w-4"
-                    disabled={loading}
+                    disabled={isDisabled}
                   />
-                  <span className="text-sm font-light flex-1">{term.name}</span>
+                  <span className="text-sm font-light flex-1">
+                    {term.name} ({term.count})
+                  </span>
                 </label>
               );
             })}

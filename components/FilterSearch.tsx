@@ -1,22 +1,20 @@
 "use client";
 
-import { useState, useCallback } from "react";
-import { Product } from "@/lib/types";
-import { getAllProducts } from "@/lib/filterSearch";
+import { useState, useCallback, useEffect } from "react";
+import { Product, Taxonomy } from "@/lib/types";
+import {
+  getAllProducts,
+  getAllProductsForCounting,
+  getFilterOptions,
+  calculateFacets,
+  FacetData,
+} from "@/lib/filterSearch";
 import Filters from "./Filters";
 import ProductCard from "./Cards/product";
 
-interface FilterOption {
-  name: string;
-  terms: {
-    uid: string;
-    name: string;
-  }[];
-}
-
 interface ProductsPageClientProps {
   initialProducts: Product[];
-  filterOptions: FilterOption[];
+  allProductsForCounting: { uid: string; taxonomies?: Taxonomy[] }[];
 }
 
 // Mapping from display names to API taxonomy keys
@@ -28,14 +26,31 @@ const TAXONOMY_MAP: Record<string, string> = {
 
 export default function ProductsPageClient({
   initialProducts,
-  filterOptions,
+  allProductsForCounting,
 }: ProductsPageClientProps) {
   const [products, setProducts] = useState<Product[]>(initialProducts);
   const [loading, setLoading] = useState(false);
+  const [selectedFilters, setSelectedFilters] = useState<
+    Record<string, string[]>
+  >({});
+  const [facetData, setFacetData] = useState<FacetData[]>([]);
+
+  // Initialize facet data on mount
+  useEffect(() => {
+    const baseFilterOptions = getFilterOptions();
+    const initialFacets = calculateFacets(
+      allProductsForCounting,
+      {},
+      baseFilterOptions
+    );
+    setFacetData(initialFacets);
+  }, [allProductsForCounting]);
 
   const handleFiltersChange = useCallback(
     async (filters: Record<string, string[]>) => {
+      setSelectedFilters(filters);
       setLoading(true);
+
       try {
         // Transform filter names to taxonomy keys, filtering out empty arrays
         const taxonomyFilters = Object.fromEntries(
@@ -44,21 +59,30 @@ export default function ProductsPageClient({
             .map(([key, values]) => [TAXONOMY_MAP[key], values])
         );
 
+        // Update products
         const result = await getAllProducts({
           taxonomies:
             Object.keys(taxonomyFilters).length > 0
               ? taxonomyFilters
               : undefined,
         });
-
         setProducts(result.products);
+
+        // Update facet data
+        const baseFilterOptions = getFilterOptions();
+        const updatedFacets = calculateFacets(
+          allProductsForCounting,
+          filters,
+          baseFilterOptions
+        );
+        setFacetData(updatedFacets);
       } catch (error) {
         console.error("Error filtering products:", error);
       } finally {
         setLoading(false);
       }
     },
-    []
+    [allProductsForCounting]
   );
 
   return (
@@ -66,7 +90,7 @@ export default function ProductsPageClient({
       <div className="lg:grid lg:grid-cols-5 lg:gap-8">
         <div className="mb-8 lg:mb-0">
           <Filters
-            filterOptions={filterOptions}
+            filterOptions={facetData}
             onFiltersChange={handleFiltersChange}
             loading={loading}
           />

@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { getHeaderCached } from "@/lib/pageUtils";
 import MegaMenu from "@/components/MegaMenu";
-import { getAllProducts, getFilterOptions } from "@/lib/filterSearch";
+import { getAllProducts, getAllProductsForCounting } from "@/lib/filterSearch";
 import FilterSearch from "@/components/FilterSearch";
 import Breadcrumb from "@/components/Breadcrumb";
 
@@ -31,8 +31,10 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ProductsPage() {
   const header = await getHeaderCached();
 
-  const { products } = await getAllProducts();
-  const filterOptions = getFilterOptions();
+  const [{ products }, allProductsForCounting] = await Promise.all([
+    getAllProducts(),
+    getAllProductsForCounting(),
+  ]);
 
   return (
     <>
@@ -45,7 +47,7 @@ export default async function ProductsPage() {
       <div className="px-4 pb-4 bg-white">
         <FilterSearch
           initialProducts={products}
-          filterOptions={filterOptions}
+          allProductsForCounting={allProductsForCounting}
         />
       </div>
     </>
