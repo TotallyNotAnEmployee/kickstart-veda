@@ -8,7 +8,8 @@ interface CategoryPageProps {
   params: Promise<{ category: string }>;
 }
 
-export const revalidate = 60;
+export const dynamic = "force-static";
+export const revalidate = 1800;
 
 export async function generateMetadata({
   params,

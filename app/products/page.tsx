@@ -5,7 +5,8 @@ import { getAllProducts, getAllProductsForCounting } from "@/lib/filterSearch";
 import FilterSearch from "@/components/FilterSearch";
 import Breadcrumb from "@/components/Breadcrumb";
 
-export const revalidate = 60;
+export const dynamic = "force-static";
+export const revalidate = 1800;
 
 const breadcrumbLinks = [
   { title: "Home", url: "/" },
