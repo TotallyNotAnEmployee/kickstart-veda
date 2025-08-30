@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  experimental: {
+    inlineCss: true,
+  },
   images: {
     // Configure allowed hostnames for Next.js Image Optimization
     remotePatterns: [
