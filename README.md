@@ -47,7 +47,13 @@ In your Contentstack Organization dashboard find `Org admin` and copy your Organ
 Make sure to replace `<YOUR_ORG_ID>` with your actual Organization ID and run the below.
 
 ```bash
+//blt3808909625362cf9
 csdx cm:stacks:seed --repo "contentstack/kickstart-veda-seed" --org "<YOUR_ORG_ID>" -n "Veda: The Revival Collection"
+csdx cm:stacks:seed --repo "contentstack/kickstart-veda-seed" --org "blt3808909625362cf9" -n "Veda: The Revival Collection"
+csdx cm:stacks:seed --repo "contentstack/kickstart-veda-seed" --org "blt3808909625362cf9" -n "Veda: The MoMo Revival"
+
+csdx cm:stacks:seed --repo "contentstack/kickstart-veda-seed" -k "<stack-api-key>"
+csdx cm:stacks:seed --repo "contentstack/kickstart-veda-seed" -k "blt3b464708f3e0eff0"
 ```
 
 ## Create a new delivery token.
